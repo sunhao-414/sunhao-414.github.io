@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "title": "欢迎来到我的博客",
+    "summary": "前后端分离架构：前端通过 REST API 获取文章数据，后端专注数据与业务逻辑。",
+    "tags": [
+      "介绍",
+      "架构"
+    ],
+    "author": "博主",
+    "createdAt": "2026-05-20T10:00:00.000Z",
+    "updatedAt": "2026-05-20T10:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "title": "Vue 3 组合式 API 入门",
+    "summary": "使用 setup、ref、computed 编写更清晰的组件逻辑。",
+    "tags": [
+      "Vue",
+      "前端"
+    ],
+    "author": "博主",
+    "createdAt": "2026-05-18T14:30:00.000Z",
+    "updatedAt": "2026-05-18T14:30:00.000Z"
+  },
+  {
+    "id": "3",
+    "title": "Express 搭建 REST API",
+    "summary": "用 Express 提供文章列表、详情、标签等接口，与前端解耦。",
+    "tags": [
+      "Node.js",
+      "后端"
+    ],
+    "author": "博主",
+    "createdAt": "2026-05-15T09:00:00.000Z",
+    "updatedAt": "2026-05-15T09:00:00.000Z"
+  }
+]
