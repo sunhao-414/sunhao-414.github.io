@@ -1,0 +1,41 @@
+[
+  {
+    "id": "1",
+    "title": "欢迎来到我的博客",
+    "summary": "前后端分离架构：前端通过 REST API 获取文章数据，后端专注数据与业务逻辑。",
+    "content": "## 架构说明\n\n本项目采用 **前后端分离** 设计：\n\n- **前端**（`frontend/`）：Vue 3 + Vite，负责页面展示与用户交互\n- **后端**（`backend/`）：Express API，负责文章数据的存储与接口\n- **通信**：前端通过 `/api` 请求 JSON 数据\n\n你可以在此基础上扩展评论、标签筛选、后台管理等功能。",
+    "tags": [
+      "介绍",
+      "架构"
+    ],
+    "author": "博主",
+    "createdAt": "2026-05-20T10:00:00.000Z",
+    "updatedAt": "2026-05-20T10:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "title": "Vue 3 组合式 API 入门",
+    "summary": "使用 setup、ref、computed 编写更清晰的组件逻辑。",
+    "content": "## 组合式 API\n\n`ref` 用于响应式基本类型，`reactive` 用于对象。`computed` 派生状态，`watch` 监听变化。\n\n```js\nimport { ref, computed } from 'vue'\n\nconst count = ref(0)\nconst doubled = computed(() => count.value * 2)\n```\n\n适合在博客详情页、列表筛选等场景复用逻辑。",
+    "tags": [
+      "Vue",
+      "前端"
+    ],
+    "author": "博主",
+    "createdAt": "2026-05-18T14:30:00.000Z",
+    "updatedAt": "2026-05-18T14:30:00.000Z"
+  },
+  {
+    "id": "3",
+    "title": "Express 搭建 REST API",
+    "summary": "用 Express 提供文章列表、详情、标签等接口，与前端解耦。",
+    "content": "## REST 设计\n\n| 方法 | 路径 | 说明 |\n|------|------|------|\n| GET | /api/posts | 文章列表 |\n| GET | /api/posts/:id | 文章详情 |\n| GET | /api/tags | 所有标签 |\n\n开发时前端 Vite 会将 `/api` 代理到后端 `3001` 端口，避免跨域问题。",
+    "tags": [
+      "Node.js",
+      "后端"
+    ],
+    "author": "博主",
+    "createdAt": "2026-05-15T09:00:00.000Z",
+    "updatedAt": "2026-05-15T09:00:00.000Z"
+  }
+]
