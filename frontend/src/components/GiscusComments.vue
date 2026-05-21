@@ -111,8 +111,8 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .giscus-wrap {
-  margin-top: 3rem;
-  padding-top: 2rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
   border-top: 1px solid var(--border);
 }
 

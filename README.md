@@ -7,7 +7,10 @@ Vue 3 前端 + Express API，支持 **Giscus 评论**、**访问统计**、**全
 | 功能 | 说明 |
 |------|------|
 | 主题 | 暖色杂志风，支持浅色 / 深色切换 |
-| 评论 | [Giscus](https://giscus.app/zh-CN)（GitHub Discussions） |
+| 评论 | MySQL 评论 + 可选 [Giscus](https://giscus.app/zh-CN) |
+| 数据库 | MySQL 存文章/评论（见 [DATABASE.md](./DATABASE.md)） |
+| 天气 | 首页实时天气（需后端 API） |
+| 写文章 | `/write` 页面发布文章 |
 | 统计 | Busuanzi + 可选后端 API 计数 |
 | 搜索 | `Ctrl+K` 全文模糊搜索（Fuse.js） |
 | 域名 | `site.js` 填写 `domain` 自动生成 CNAME |
@@ -17,7 +20,9 @@ Vue 3 前端 + Express API，支持 **Giscus 评论**、**访问统计**、**全
 
 ```bash
 npm run install:all
-npm run dev
+# MySQL：见 DATABASE.md，backend 下配置 .env 后执行 npm run db:init
+npm run dev:hot   # 前端热更新 + API（推荐）
+# 或 npm run dev  # 构建后预览
 ```
 
 浏览器打开 **http://localhost:5173**
@@ -66,4 +71,5 @@ my-blog/
 
 ## 添加文章
 
-编辑 `backend/data/posts.json`，本地开发会自动同步；部署前 `prebuild` 会写入 `frontend/public/data/`。
+- **MySQL 模式**：导航「写文章」或访问 `/write`（需配置 `ADMIN_SECRET`）
+- **JSON 模式**：编辑 `backend/data/posts.json`；静态部署前 `prebuild` 会同步到 `frontend/public/data/`

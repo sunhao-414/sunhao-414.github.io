@@ -13,7 +13,8 @@
       </div>
     </header>
     <div class="content prose" v-html="htmlContent" />
-    <GiscusComments :post-id="post.id" />
+    <PostComments :post-id="post.id" />
+    <GiscusComments v-if="giscusOn" :post-id="post.id" />
   </article>
 
   <p v-else-if="loading" class="status">加载中…</p>
@@ -25,7 +26,14 @@ import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { marked } from 'marked'
 import { fetchPost, recordView } from '../api/blog'
+import PostComments from '../components/PostComments.vue'
 import GiscusComments from '../components/GiscusComments.vue'
+import { siteConfig } from '../config/site'
+
+const giscusOn = siteConfig.giscus.enabled &&
+  siteConfig.giscus.repoId &&
+  siteConfig.giscus.categoryId &&
+  !siteConfig.giscus.repo.includes('你的')
 
 const route = useRoute()
 const post = ref(null)
@@ -74,7 +82,7 @@ watch(
 <style scoped>
 .back {
   display: inline-block;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.9375rem;
@@ -87,18 +95,18 @@ watch(
 .detail-header h1 {
   font-family: 'Noto Serif SC', serif;
   font-size: clamp(1.65rem, 4vw, 2.15rem);
-  margin: 0 0 0.85rem;
-  line-height: 1.35;
+  margin: 0 0 1.25rem;
+  line-height: 1.4;
   letter-spacing: -0.02em;
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
+  gap: 0.85rem 1.25rem;
   font-size: 0.875rem;
   color: var(--text-dim);
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .views {
@@ -108,13 +116,13 @@ watch(
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+  gap: 0.65rem;
+  margin-bottom: 2.5rem;
 }
 
 .tag {
   font-size: 0.75rem;
-  padding: 0.25rem 0.7rem;
+  padding: 0.3rem 0.8rem;
   background: var(--accent-bg);
   color: var(--accent);
   border-radius: 999px;

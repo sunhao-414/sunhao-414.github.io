@@ -47,7 +47,7 @@ function formatDate(iso) {
 
 .card-link {
   display: block;
-  padding: 1.35rem 1.5rem;
+  padding: 1.75rem 1.85rem;
   text-decoration: none;
   color: inherit;
 }
@@ -56,8 +56,8 @@ function formatDate(iso) {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 0.6rem;
+  gap: 1.25rem;
+  margin-bottom: 0.85rem;
 }
 
 .card-title {
@@ -77,9 +77,9 @@ function formatDate(iso) {
 }
 
 .card-summary {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   color: var(--text-muted);
-  line-height: 1.65;
+  line-height: 1.7;
   font-size: 0.9375rem;
 }
 
@@ -88,7 +88,7 @@ function formatDate(iso) {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .author {
@@ -99,12 +99,12 @@ function formatDate(iso) {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .tag {
-  font-size: 0.7rem;
-  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.65rem;
   background: var(--accent-bg);
   color: var(--accent);
   border-radius: 999px;

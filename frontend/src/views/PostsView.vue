@@ -92,19 +92,19 @@ onMounted(async () => {
 .posts-page h1 {
   font-family: 'Noto Serif SC', serif;
   font-size: 1.85rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   letter-spacing: -0.02em;
 }
 
 .toolbar {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 .search-input {
   width: 100%;
   max-width: 400px;
-  padding: 0.65rem 1rem;
-  margin-bottom: 1rem;
+  padding: 0.75rem 1.15rem;
+  margin-bottom: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -120,11 +120,11 @@ onMounted(async () => {
 .tag-filter {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
 .tag-btn {
-  padding: 0.35rem 0.85rem;
+  padding: 0.45rem 1rem;
   font-size: 0.8125rem;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -144,7 +144,7 @@ onMounted(async () => {
 .post-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .status {

@@ -18,7 +18,7 @@ const year = new Date().getFullYear()
 <style scoped>
 .footer {
   text-align: center;
-  padding: 2.5rem 1.5rem;
+  padding: 3rem var(--page-x);
   border-top: 1px solid var(--border);
   color: var(--text-dim);
   font-size: 0.8125rem;
@@ -26,10 +26,11 @@ const year = new Date().getFullYear()
 
 .footer p {
   margin: 0;
+  line-height: 1.75;
 }
 
 .footer-links {
-  margin-top: 0.75rem !important;
+  margin-top: 1.25rem !important;
 }
 
 .footer-links a {

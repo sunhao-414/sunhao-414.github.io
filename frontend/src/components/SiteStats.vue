@@ -26,7 +26,7 @@ const apiStats = ref(null)
 const busuanziOn = computed(() => siteConfig.busuanzi.enabled)
 const apiOn = computed(() => siteConfig.apiStats.enabled)
 const showAny = computed(() => busuanziOn.value || (apiOn.value && apiStats.value))
-
++
 onMounted(async () => {
   if (busuanziOn.value && !document.getElementById('busuanzi-script')) {
     const s = document.createElement('script')
@@ -52,10 +52,10 @@ onMounted(async () => {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.6rem;
   font-size: 0.8125rem;
   color: var(--text-dim);
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 }
 
 .sep {

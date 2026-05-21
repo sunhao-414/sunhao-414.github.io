@@ -85,9 +85,35 @@ export async function recordView(body) {
   }
 }
 
-export function createPost(data) {
+export function createPost(data, adminKey) {
+  const headers = {}
+  if (adminKey) headers['X-Admin-Key'] = adminKey
   return request('/posts', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(data),
+  })
+}
+
+export function fetchComments(postId) {
+  if (STATIC) return Promise.resolve([])
+  return request(`/posts/${postId}/comments`)
+}
+
+export function createComment(postId, data) {
+  if (STATIC) {
+    return Promise.reject(new Error('静态站点无法发表评论，请连接后端 API'))
+  }
+  return request(`/posts/${postId}/comments`, {
     method: 'POST',
     body: JSON.stringify(data),
   })
+}
+
+export function fetchWeather(city) {
+  if (STATIC) {
+    return Promise.reject(new Error('static'))
+  }
+  const qs = city ? `?city=${encodeURIComponent(city)}` : ''
+  return request(`/weather${qs}`)
 }

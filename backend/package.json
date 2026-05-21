@@ -3,11 +3,14 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "db:init": "node scripts/init-db.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "my-blog": "file:.."
+    "my-blog": "file:..",
+    "mysql2": "^3.14.0"
   }
 }

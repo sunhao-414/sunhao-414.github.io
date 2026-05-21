@@ -8,6 +8,7 @@
       <nav class="nav">
         <RouterLink to="/" class="nav-link">首页</RouterLink>
         <RouterLink to="/posts" class="nav-link">文章</RouterLink>
+        <RouterLink v-if="!isStatic" to="/write" class="nav-link">写文章</RouterLink>
         <button type="button" class="search-trigger" title="搜索 (Ctrl+K)" @click="searchOpen = true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7" />
@@ -30,6 +31,7 @@ import ThemeToggle from './ThemeToggle.vue'
 import SearchModal from './SearchModal.vue'
 
 const searchOpen = ref(false)
+const isStatic = import.meta.env.VITE_STATIC_MODE === 'true'
 </script>
 
 <style scoped>
@@ -43,9 +45,9 @@ const searchOpen = ref(false)
 }
 
 .header-inner {
-  max-width: 720px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 0.85rem 1.5rem;
+  padding: 1.1rem var(--page-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -77,14 +79,14 @@ const searchOpen = ref(false)
 .nav {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 1rem;
 }
 
 .nav-link {
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.9rem;
-  padding: 0.35rem 0.5rem;
+  padding: 0.45rem 0.65rem;
   transition: color 0.2s;
 }
 
@@ -96,8 +98,8 @@ const searchOpen = ref(false)
 .search-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.65rem;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);

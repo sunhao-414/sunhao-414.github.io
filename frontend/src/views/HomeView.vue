@@ -3,6 +3,7 @@
     <p class="hero-badge">Personal Blog</p>
     <h1>{{ siteConfig.title }}</h1>
     <p class="hero-desc">{{ siteConfig.description }}</p>
+    <WeatherWidget />
     <div class="hero-actions">
       <RouterLink to="/posts" class="btn btn-primary">浏览文章</RouterLink>
     </div>
@@ -24,6 +25,7 @@ import { ref, onMounted } from 'vue'
 import { siteConfig } from '../config/site'
 import { fetchPosts } from '../api/blog'
 import PostCard from '../components/PostCard.vue'
+import WeatherWidget from '../components/WeatherWidget.vue'
 
 const recentPosts = ref([])
 const loading = ref(true)
@@ -44,7 +46,7 @@ onMounted(async () => {
 <style scoped>
 .hero {
   text-align: center;
-  padding: 3.5rem 0 2.5rem;
+  padding: 4rem 0 3rem;
 }
 
 .hero-badge {
@@ -54,8 +56,8 @@ onMounted(async () => {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 1rem;
-  padding: 0.35rem 0.85rem;
+  margin: 0 0 1.25rem;
+  padding: 0.45rem 1rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -65,8 +67,8 @@ onMounted(async () => {
   font-family: 'Noto Serif SC', serif;
   font-size: clamp(2.25rem, 6vw, 3rem);
   font-weight: 700;
-  margin: 0 0 1rem;
-  line-height: 1.2;
+  margin: 0 0 1.25rem;
+  line-height: 1.25;
   background: var(--hero-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -75,10 +77,15 @@ onMounted(async () => {
 
 .hero-desc {
   max-width: 28rem;
-  margin: 0 auto 2rem;
+  margin: 0 auto 2.5rem;
   color: var(--text-muted);
   line-height: 1.75;
   font-size: 1.05rem;
+}
+
+.hero :deep(.weather) {
+  display: flex;
+  justify-content: center;
 }
 
 .hero-actions {
@@ -89,12 +96,12 @@ onMounted(async () => {
 }
 
 .recent {
-  margin-top: 1rem;
+  margin-top: 2rem;
 }
 
 .post-grid {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 </style>

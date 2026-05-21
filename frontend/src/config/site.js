@@ -30,6 +30,11 @@ export const siteConfig = {
 
   /** GitHub Pages 为静态站，无后端 API，关闭本站统计 */
   apiStats: {
-    enabled: false,
+    enabled: true,
+  },
+
+  weather: {
+    enabled: true,
+    city: '北京',
   },
 }

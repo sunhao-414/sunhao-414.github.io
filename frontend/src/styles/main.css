@@ -17,6 +17,8 @@
   --header-bg: rgba(248, 246, 241, 0.88);
   --hero-gradient: linear-gradient(135deg, #1a1f36 0%, #c45c3e 55%, #6366f1 100%);
   --code-bg: #f0ece4;
+  --content-max: 768px;
+  --page-x: 2rem;
 }
 
 [data-theme='dark'] {
@@ -50,7 +52,7 @@ body {
   font-family: 'DM Sans', 'Noto Sans SC', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   transition: background 0.35s, color 0.35s;
 }
@@ -79,17 +81,17 @@ body {
 
 .main {
   flex: 1;
-  max-width: 720px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 0 1.5rem 3rem;
+  padding: 1.5rem var(--page-x) 4rem;
   width: 100%;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.25rem;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
   font-size: 0.9375rem;
   font-weight: 600;
   border-radius: 10px;
@@ -129,8 +131,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -155,9 +157,9 @@ body {
 }
 
 .prose {
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--text-muted);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
 }
 
 .prose :deep(h2) {
@@ -176,7 +178,7 @@ body {
 }
 
 .prose :deep(p) {
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.35rem;
 }
 
 .prose :deep(ul),
@@ -253,6 +255,6 @@ body {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--text-muted);
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.5rem;
   letter-spacing: 0.02em;
 }
